@@ -1,0 +1,5 @@
+CREATE DATABASE IF NOT EXISTS airline_management; USE airline_management;
+CREATE TABLE flights(id INT AUTO_INCREMENT PRIMARY KEY,flight_number VARCHAR(20) UNIQUE NOT NULL,origin VARCHAR(80) NOT NULL,destination VARCHAR(80) NOT NULL,departure DATETIME NOT NULL,arrival DATETIME NOT NULL,seats INT NOT NULL,fare DECIMAL(10,2) NOT NULL);
+CREATE TABLE passengers(id INT AUTO_INCREMENT PRIMARY KEY,full_name VARCHAR(120) NOT NULL,email VARCHAR(150) NOT NULL,phone VARCHAR(30) NOT NULL);
+CREATE TABLE reservations(id INT AUTO_INCREMENT PRIMARY KEY,booking_code VARCHAR(24) UNIQUE NOT NULL,flight_id INT NOT NULL,passenger_id INT NOT NULL,seat_no VARCHAR(8) NOT NULL,status VARCHAR(20) DEFAULT 'BOOKED',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(flight_id) REFERENCES flights(id),FOREIGN KEY(passenger_id) REFERENCES passengers(id),UNIQUE(flight_id,seat_no));
+INSERT INTO flights(flight_number,origin,destination,departure,arrival,seats,fare) VALUES('BG101','Dhaka','Chattogram','2027-01-10 09:00:00','2027-01-10 10:00:00',120,4500),('BG205','Dhaka','Sylhet','2027-01-11 14:00:00','2027-01-11 15:00:00',90,3800);
