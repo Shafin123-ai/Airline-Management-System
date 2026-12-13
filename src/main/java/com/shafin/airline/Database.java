@@ -1,0 +1,3 @@
+package com.shafin.airline;
+import java.sql.*;
+public final class Database { private Database(){} public static Connection connect() throws SQLException { return DriverManager.getConnection(System.getenv().getOrDefault("AIRLINE_DB_URL","jdbc:mysql://localhost:3306/airline_management"),System.getenv().getOrDefault("AIRLINE_DB_USER","root"),System.getenv().getOrDefault("AIRLINE_DB_PASSWORD","")); } }
